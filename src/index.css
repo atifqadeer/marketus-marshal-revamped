@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  --mm-obsidian: #080b1c;
+  --mm-obsidian-elevated: #101531;
+  --mm-indigo-deep: #1a1e5a;
+  --mm-indigo: #27266b;
+  --mm-cobalt: #046bd2;
+  --mm-cobalt-hover: #045cb4;
+  --mm-plum: #6d2c91;
+  --mm-light-canvas: #f4f7fb;
+  --mm-surface: #ffffff;
+  --mm-ink: #0f172a;
+  --mm-muted: #475569;
+  --mm-border-light: rgba(15, 23, 42, 0.09);
+  --mm-border-dark: rgba(255, 255, 255, 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--mm-light-canvas);
+    color: var(--mm-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  .font-mono-index {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.brand-gradient-text {
+  background: linear-gradient(135deg, #7c3aed 0%, #2b65d9 52%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-gradient-surface {
+  background: linear-gradient(135deg, #6d2c91 0%, #27266b 48%, #046bd2 100%);
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 42s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+}
